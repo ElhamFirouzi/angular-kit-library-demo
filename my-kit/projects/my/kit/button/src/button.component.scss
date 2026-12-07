@@ -1,0 +1,16 @@
+.my-btn {
+  padding: 8px 20px;
+  border: 1px solid #6366f1;
+  border-radius: 8px;
+  background: transparent;
+  color: #6366f1;
+  cursor: pointer;
+  font-size: 14px;
+}
+.my-btn--primary {
+  background: #6366f1;
+  color: white;
+}
+.my-btn:hover {
+  opacity: 0.85;
+}

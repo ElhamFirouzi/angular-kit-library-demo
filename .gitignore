@@ -42,3 +42,11 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Ignore generated files in nested workspaces too
+**/node_modules/
+**/dist/
+**/.angular/cache/
+**/coverage/
+**/out-tsc/
+

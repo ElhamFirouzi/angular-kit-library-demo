@@ -1,0 +1,97 @@
+<form
+  class="my-form-generator"
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  [style.grid-template-columns]="'repeat(' + columns() + ', minmax(0, 1fr))'"
+  [style.gap.px]="gap()"
+  novalidate
+>
+  @for (field of fields(); track field.name) {
+    <div class="my-form-field" [class]="'my-form-field ' + (field.cssClass || '')">
+      @if (field.type === 'checkbox') {
+        <label class="my-form-checkbox-label" [for]="field.name">
+          <input
+            class="my-form-checkbox"
+            type="checkbox"
+            [id]="field.name"
+            [formControl]="form.controls[field.name]"
+            [attr.aria-invalid]="errorMessage(field) ? 'true' : null"
+            [attr.aria-describedby]="errorMessage(field) ? field.name + '-error' : null"
+          />
+          <span>{{ field.label }}@if (field.required) { <span class="my-form-required">*</span> }</span>
+        </label>
+      } @else {
+        <label class="my-form-label" [for]="field.name">
+          {{ field.label }}
+          @if (field.required) { <span class="my-form-required" aria-hidden="true">*</span> }
+        </label>
+
+        @if (field.type === 'textarea') {
+          <textarea
+            class="my-form-control"
+            [id]="field.name"
+            [formControl]="form.controls[field.name]"
+            [placeholder]="field.placeholder || ''"
+            [rows]="field.rows || 3"
+            [attr.aria-invalid]="errorMessage(field) ? 'true' : null"
+            [attr.aria-describedby]="errorMessage(field) ? field.name + '-error' : null"
+          ></textarea>
+        } @else if (field.type === 'select') {
+          <select
+            class="my-form-control"
+            [id]="field.name"
+            [formControl]="form.controls[field.name]"
+            [attr.aria-invalid]="errorMessage(field) ? 'true' : null"
+            [attr.aria-describedby]="errorMessage(field) ? field.name + '-error' : null"
+          >
+            <option [ngValue]="null" disabled>{{ field.placeholder || 'انتخاب کنید' }}</option>
+            @for (option of field.options || []; track $index) {
+              <option [ngValue]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        } @else if (field.type === 'radio') {
+          <div class="my-form-radio-group" role="radiogroup" [attr.aria-label]="field.label">
+            @for (option of field.options || []; track $index) {
+              <label class="my-form-radio-label">
+                <input
+                  type="radio"
+                  [name]="field.name"
+                  [formControl]="form.controls[field.name]"
+                  [value]="option.value"
+                />
+                <span>{{ option.label }}</span>
+              </label>
+            }
+          </div>
+        } @else {
+          <input
+            class="my-form-control"
+            [id]="field.name"
+            [type]="field.type || 'text'"
+            [formControl]="form.controls[field.name]"
+            [placeholder]="field.placeholder || ''"
+            [attr.min]="field.min ?? null"
+            [attr.max]="field.max ?? null"
+            [attr.minlength]="field.minLength ?? null"
+            [attr.maxlength]="field.maxLength ?? null"
+            [attr.aria-invalid]="errorMessage(field) ? 'true' : null"
+            [attr.aria-describedby]="errorMessage(field) ? field.name + '-error' : null"
+          />
+        }
+      }
+
+      @if (field.hint && !errorMessage(field)) {
+        <small class="my-form-hint">{{ field.hint }}</small>
+      }
+      @if (errorMessage(field); as message) {
+        <small class="my-form-error" [id]="field.name + '-error'" role="alert">{{ message }}</small>
+      }
+    </div>
+  }
+
+  @if (showSubmit()) {
+    <div class="my-form-actions">
+      <button class="my-form-submit" type="submit">{{ submitLabel() }}</button>
+    </div>
+  }
+</form>

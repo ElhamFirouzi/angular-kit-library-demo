@@ -1,59 +1,49 @@
-# KitDemo
+# MyKit and kit-demo
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+This repository contains the `@my/kit` Angular library and the `kit-demo` application that consumes it.
 
-## Development server
+## Layout
 
-To start a local development server, run:
+- `my-kit/` — library Angular workspace: source, library tests, and its own playground.
+- Root `src/` — demo application using the installable library tarball.
+- `my-kit-0.0.2.tgz` — the library package used by the demo. Keep it committed while root `package.json` references it.
 
-```bash
-ng serve
+## Run the demo
+
+From the repository root:
+
+```powershell
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`.
 
-## Code scaffolding
+## Build and test the demo
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+npm run build
+npm test -- --watch=false
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Build and test the library
 
-```bash
-ng generate --help
+The library has its own `package.json` and lockfile:
+
+```powershell
+npm ci --prefix my-kit
+npm run build:kit
+npm run test:kit
 ```
 
-## Building
+## Update the demo's library package
 
-To build the project run:
+After changing library source, increase the version in `my-kit/projects/my/kit/package.json`, then from the repository root:
 
-```bash
-ng build
+```powershell
+npm run build:kit
+npm pack ./my-kit/dist/my/kit --pack-destination .
+npm install ./my-kit-NEW_VERSION.tgz
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Update the tarball reference in the root `package.json` if the version changed. Commit the source, tarball, package manifest, and root lockfile together.
